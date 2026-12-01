@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Media Universe | Teknolojiyi güvenle kullan</title>
+<meta name="description" content="Telefon, bilgisayar, kulaklık ve oyun konsollarında uygun fiyatlar.">
+<link rel="icon" href="img/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&display=swap">
+<script>try{document.documentElement.dataset.theme=localStorage.mu_theme||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light')}catch(e){}</script>
+<style>
+:root{--bg:#f2f4f8;--card:#fff;--ink:#101521;--mut:#5b6475;--line:#e1e5ee;--tint:#eef1f7;--red:#e2001a;--amb:#f6a700}
+[data-theme=dark]{--bg:#0b0f1a;--card:#141a29;--ink:#eef1f8;--mut:#9aa4b8;--line:#232b3e;--tint:#1b2234}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{font:16px/1.5 Archivo,system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+img{max-width:100%;display:block}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--amb);outline-offset:2px}
+.w{max-width:1180px;margin:auto;padding:0 20px}
+h1,h2,h3{font-stretch:112%;font-weight:800;line-height:1.15;letter-spacing:-.01em}
+h2{font-size:clamp(1.4rem,3vw,1.9rem)}
+.bar{background:var(--ink);color:var(--bg);text-align:center;font-size:.85rem;padding:7px 12px}
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--card) 90%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.hd{display:flex;align-items:center;gap:16px;padding:10px 20px}
+.hd .logo img{height:38px;width:auto}
+.hd nav{display:flex;gap:4px;margin-left:8px}
+.hd nav a{padding:8px 12px;border-radius:8px;text-decoration:none;font-weight:600;font-size:.92rem;color:var(--mut)}
+.hd nav a:hover{color:var(--ink);background:var(--tint)}
+.srch{flex:1;max-width:420px;margin-left:auto}
+.srch input{width:100%;padding:10px 14px;border-radius:10px;border:1px solid var(--line);background:var(--tint)}
+.acts{display:flex;gap:6px}
+.ib{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:9px 12px;cursor:pointer;font-weight:600;display:flex;align-items:center;gap:6px;position:relative}
+.ib:hover{border-color:var(--ink)}
+.cnt{background:var(--red);color:#fff;border-radius:99px;font-size:.72rem;min-width:20px;height:20px;display:grid;place-items:center;padding:0 5px}
+.cnt.pop{animation:pop .3s}
+@keyframes pop{50%{transform:scale(1.4)}}
+.hero{position:relative;margin-top:20px;border-radius:18px;overflow:hidden;aspect-ratio:4590/1219;background:#10162a}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s}
+.hero img.on{opacity:1}
+.dots{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);display:flex;gap:8px}
+.dots button{width:10px;height:10px;border-radius:99px;border:0;background:#fff8;cursor:pointer;padding:0}
+.dots button[aria-current=true]{background:#fff;width:26px}
+.brands{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:18px 0 8px}
+.brands button{border:0;padding:0;border-radius:14px;overflow:hidden;cursor:pointer;background:none;transition:transform .2s}
+.brands button:hover{transform:translateY(-3px)}
+.brands img{width:100%;aspect-ratio:1;object-fit:cover}
+.sec{padding:44px 0 8px}
+.top{display:flex;flex-wrap:wrap;gap:14px;align-items:end;justify-content:space-between;margin-bottom:18px}
+.top p{color:var(--mut);font-size:.9rem}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:var(--card);padding:7px 14px;border-radius:99px;cursor:pointer;font-weight:600;font-size:.9rem}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+select{padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
+.p{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.p .im{background:var(--tint);aspect-ratio:1;display:grid;place-items:center;padding:18px}
+.p .im img{max-height:100%;object-fit:contain}
+.p .b{padding:14px 16px 16px;display:flex;flex-direction:column;gap:4px;flex:1}
+.p small{color:var(--red);font-weight:700}
+.p h3{font-size:1rem;font-stretch:100%}
+.p p{color:var(--mut);font-size:.85rem;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.p .f{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:10px}
+.pr{font-weight:800;font-stretch:108%;font-size:1.1rem}
+.add{border:0;background:var(--red);color:#fff;border-radius:10px;padding:9px 14px;font-weight:700;cursor:pointer}
+.add:hover{filter:brightness(1.1)}
+.add.ok{background:#12945a}
+.empty{grid-column:1/-1;text-align:center;padding:48px 0;color:var(--mut)}
+.empty button{margin-top:10px}
+.about{display:grid;grid-template-columns:1.3fr 1fr;gap:32px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:32px}
+.about p{color:var(--mut);margin-top:12px;max-width:62ch}
+.st{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.st div{background:var(--tint);border-radius:12px;padding:16px}
+.st b{display:block;font-size:1.7rem;font-stretch:112%;font-weight:800}
+.st span{color:var(--mut);font-size:.85rem}
+.ct{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.ct>div{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px}
+.ct iframe{width:100%;height:100%;min-height:300px;border:0;border-radius:12px}
+.ct ul{list-style:none;padding:0;margin:10px 0 18px;color:var(--mut)}
+.ct li{padding:3px 0}
+label{display:block;font-weight:600;font-size:.88rem;margin:10px 0 4px}
+input,textarea{width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--tint)}
+.btn{border:0;background:var(--red);color:#fff;border-radius:10px;padding:11px 18px;font-weight:700;cursor:pointer;margin-top:14px}
+.btn.alt{background:var(--tint);color:var(--ink)}
+.btn:disabled{opacity:.5;cursor:default}
+.note{font-size:.8rem;color:var(--mut);margin-top:8px}
+footer{margin-top:56px;background:var(--ink);color:var(--bg);padding:28px 0;font-size:.9rem}
+footer .w{display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-between;align-items:center}
+footer a{margin-right:14px}
+.sh{position:fixed;inset:0;background:#0008;opacity:0;pointer-events:none;transition:.25s;z-index:30}
+.sh.on{opacity:1;pointer-events:auto}
+aside{position:fixed;top:0;right:0;bottom:0;width:min(420px,100%);background:var(--card);z-index:31;transform:translateX(100%);transition:transform .3s;display:flex;flex-direction:column;border-left:1px solid var(--line)}
+aside.on{transform:none}
+aside header{position:static;display:flex;justify-content:space-between;align-items:center;padding:16px 20px;backdrop-filter:none}
+#items{flex:1;overflow:auto;padding:0 20px}
+.ci{display:grid;grid-template-columns:64px 1fr auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.ci img{width:64px;height:64px;object-fit:contain;background:var(--tint);border-radius:10px;padding:6px}
+.ci h4{font-size:.9rem}
+.q{display:flex;align-items:center;gap:8px;margin-top:4px}
+.q button{width:26px;height:26px;border-radius:8px;border:1px solid var(--line);background:var(--card);cursor:pointer}
+.tot{padding:16px 20px;border-top:1px solid var(--line)}
+.tot div{display:flex;justify-content:space-between;font-weight:800;font-size:1.1rem}
+.tot .btn{width:100%}
+dialog{margin:auto;border:0;border-radius:18px;padding:24px;width:min(400px,92vw);background:var(--card);color:var(--ink)}
+dialog::backdrop{background:#000a}
+.r{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,80px);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:10px;z-index:40;transition:.3s;opacity:0}
+.toast.on{transform:translate(-50%,0);opacity:1}
+
+.eyebrow{display:inline-block;color:var(--red);font-size:.76rem;font-weight:800;letter-spacing:.13em;margin-bottom:10px}
+.catalog-controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.service-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.service-grid article{display:flex;gap:12px;align-items:center;padding:16px;background:var(--card);border:1px solid var(--line);border-radius:14px}
+.service-icon{font-size:1.55rem}
+.service-grid b{font-size:.94rem}
+.service-grid p,.guide-grid p{font-size:.82rem;color:var(--mut);margin-top:3px}
+.guide-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.guide-grid article{padding:22px;background:var(--card);border:1px solid var(--line);border-radius:16px}
+.guide-grid article>span{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--tint);font-weight:800;color:var(--red);margin-bottom:14px}
+.guide-grid h3{font-size:1.05rem}
+.faq{display:grid;gap:9px;max-width:850px}
+.faq details{padding:16px 18px;background:var(--card);border:1px solid var(--line);border-radius:12px}
+.faq summary{font-weight:700;cursor:pointer}
+.faq details p{color:var(--mut);margin-top:10px;font-size:.9rem}
+.p{position:relative;transition:transform .18s,border-color .18s,box-shadow .18s}
+.p:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--red) 35%,var(--line));box-shadow:0 12px 30px #10152112}
+.p .im{cursor:pointer}
+.p .p-actions{display:flex;gap:6px;align-items:center}
+.p .mini{border:1px solid var(--line);background:var(--card);border-radius:9px;padding:8px 9px;cursor:pointer}
+.p .mini[aria-pressed=true]{color:var(--red);border-color:var(--red);background:color-mix(in srgb,var(--red) 7%,var(--card))}
+.p .details-link{border:0;background:none;color:var(--mut);font-size:.8rem;font-weight:700;text-align:left;cursor:pointer;padding:5px 0 2px}
+.compare-dock{position:fixed;left:50%;bottom:18px;z-index:25;transform:translate(-50%,140%);transition:transform .25s;background:var(--ink);color:var(--bg);border-radius:16px;padding:12px 16px;display:flex;align-items:center;gap:14px;width:min(640px,calc(100% - 24px));box-shadow:0 14px 40px #0003}
+.compare-dock.on{transform:translate(-50%,0)}
+.compare-dock>div{display:flex;flex-direction:column;flex:1}
+.compare-dock span{font-size:.8rem;opacity:.75}
+.compare-dock .btn{margin:0}
+.icon-close,.dialog-x{border:0;background:transparent;color:inherit;cursor:pointer;font-size:1.1rem;padding:8px}
+.detail-dialog,.compare-dialog{width:min(850px,94vw);max-height:88vh;overflow:auto;position:relative}
+.dialog-x{position:absolute;right:12px;top:10px;color:var(--mut);z-index:2}
+.detail-layout{display:grid;grid-template-columns:minmax(220px,.9fr) 1.1fr;gap:26px;align-items:center;padding:12px 10px}
+.detail-image{background:var(--tint);border-radius:16px;min-height:280px;display:grid;place-items:center;padding:20px}
+.detail-image img{max-height:310px;object-fit:contain}
+.detail-info h2{margin:5px 0 10px}
+.detail-info p{color:var(--mut);margin:8px 0}
+.detail-price{font-size:1.5rem;font-weight:850;margin:16px 0}
+.spec-list{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px}
+.spec-list div{padding:10px;background:var(--tint);border-radius:9px;font-size:.84rem}
+.compare-table{width:100%;border-collapse:collapse;margin-top:18px;font-size:.9rem}
+.compare-table th,.compare-table td{border:1px solid var(--line);padding:12px;text-align:left;vertical-align:top}
+.compare-table th{background:var(--tint)}
+@media(max-width:820px){.service-grid{grid-template-columns:repeat(2,1fr)}.guide-grid{grid-template-columns:1fr}.catalog-controls{width:100%}.catalog-controls select{flex:1;min-width:140px}.detail-layout{grid-template-columns:1fr}.detail-image{min-height:210px}.detail-image img{max-height:230px}}
+@media(max-width:520px){.service-grid{grid-template-columns:1fr}.compare-dock{gap:7px;padding:10px}.compare-dock .btn{padding:9px 10px}.compare-dock>div{font-size:.82rem}.compare-dock span{font-size:.72rem}.p .f{align-items:flex-start;gap:8px;flex-direction:column}.p .p-actions{width:100%}.p .add{flex:1}}
+
+@media(max-width:820px){.hd nav{display:none}.about,.ct{grid-template-columns:1fr}.brands{grid-template-columns:repeat(2,1fr)}.hd{flex-wrap:wrap}.srch{order:5;flex-basis:100%;max-width:none}.acts{margin-left:auto}.hero{aspect-ratio:16/7}.hero img{object-position:20% 50%}.ib span.t{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="bar">Seçili teknoloji ürünlerinde %50’ye varan indirimler sadece Media Universe’de</div>
+<header>
+ <div class="w hd">
+  <a class="logo" href="#top" aria-label="Media Universe ana sayfa"><img src="img/logo.png" alt="Media Universe"></a>
+  <nav aria-label="Ana menü"><a href="#urunler">Ürünler</a><a href="#hakkimizda">Hakkımızda</a><a href="#iletisim">İletişim</a></nav>
+  <div class="srch"><input id="q" type="search" placeholder="Ürün veya marka ara" aria-label="Ürün ara"></div>
+  <div class="acts">
+   <button class="ib" id="th" aria-label="Temayı değiştir">◐</button>
+   <button class="ib" id="lg"><span class="t" id="lt">Giriş yap</span><span aria-hidden="true">👤</span></button>
+   <button class="ib" id="favJump" aria-label="Favorilerim"><span class="t">Favoriler</span>♡ <span class="cnt" id="hcFav">0</span></button>
+   <button class="ib" id="cb" aria-label="Sepeti aç"><span class="t">Sepetim</span><span aria-hidden="true">🛒</span><span class="cnt" id="cc">0</span></button>
+  </div>
+ </div>
+</header>
+
+<main id="top" class="w">
+ <div class="hero" id="hero" role="region" aria-label="Kampanyalar">
+  <img class="on" src="img/banner1.webp" alt="Akıllı saatlerde ve bileklerde %50’ye varan indirim">
+  <img src="img/banner2.webp" alt="Kampanya 2"><img src="img/banner3.webp" alt="Kampanya 3">
+  <div class="dots" id="dots"></div>
+ </div>
+ <div class="brands" aria-label="Markaların seçtikleri">
+  <button data-q="jbl"><img src="img/jbl.webp" alt="JBL ürünleri" loading="lazy"></button>
+  <button data-q="apple"><img src="img/apple.webp" alt="Apple ürünleri" loading="lazy"></button>
+  <button data-t="oyun"><img src="img/monster.webp" alt="Oyun ürünleri" loading="lazy"></button>
+  <button data-q="playstation"><img src="img/ps.webp" alt="PlayStation" loading="lazy"></button>
+ </div>
+
+ <section class="sec" id="urunler">
+  <div class="top">
+   <div><h2>Ürünler</h2><p id="rc"></p></div>
+   <div class="catalog-controls">
+    <select id="brandFilter" aria-label="Markaya göre filtrele"><option value="all">Tüm markalar</option></select>
+    <select id="so" aria-label="Sırala"><option value="rec">Önerilen</option><option value="asc">Fiyat: düşükten yükseğe</option><option value="desc">Fiyat: yüksekten düşüğe</option><option value="az">İsim: A-Z</option></select>
+    <button class="chip" id="favOnly" aria-pressed="false">♡ Favorilerim <span id="favCount">0</span></button>
+   </div>
+  </div>
+  <div class="chips" id="chips" style="margin-bottom:18px"></div>
+  <div class="grid" id="grid"></div>
+ </section>
+
+
+ <section class="sec" id="avantajlar">
+  <div class="service-grid">
+   <article><span class="service-icon">🚚</span><div><b>Ücretsiz kargo</b><p>Belirli tutar üzerindeki siparişlerde</p></div></article>
+   <article><span class="service-icon">🛡️</span><div><b>Güvenli alışveriş</b><p>Demo mağaza deneyimi, güvenli arayüz</p></div></article>
+   <article><span class="service-icon">↩️</span><div><b>Kolay iade</b><p>İade koşullarını sipariş öncesi inceleyin</p></div></article>
+   <article><span class="service-icon">💬</span><div><b>Destek ekibi</b><p>Ürün seçimi ve sipariş sorularınız için</p></div></article>
+  </div>
+ </section>
+
+ <section class="sec" id="hakkimizda">
+  <div class="about">
+   <div><span class="eyebrow">TEKNOLOJİYİ KEŞFET</span><h2>İhtiyacın olan teknoloji, tek yerde.</h2>
+    <p>Media Universe; telefon, bilgisayar, ses sistemleri, akıllı saat ve oyun ürünlerini bir araya getiren örnek bir teknoloji mağazası arayüzüdür. Ürünleri kategorilere göre keşfedebilir, favorilerine ekleyebilir ve karşılaştırabilirsin.</p>
+    <p class="note">Bu proje eğitim ve portföy amaçlı bir demo mağazadır. Ürün fiyatları ve stok bilgileri örnektir; gerçek satış veya ödeme yapılmaz.</p></div>
+   <div class="st"><div><b>6</b><span>ürün kategorisi</span></div><div><b>10+</b><span>teknoloji markası</span></div><div><b>30+</b><span>örnek ürün</span></div><div><b>7/24</b><span>online keşif</span></div></div>
+  </div>
+ </section>
+
+ <section class="sec" id="rehber">
+  <div class="top"><div><span class="eyebrow">ALIŞVERİŞ REHBERİ</span><h2>Doğru ürünü seçmene yardımcı olalım</h2><p>İhtiyacını belirle, özellikleri karşılaştır, sana uygun ürünü bul.</p></div></div>
+  <div class="guide-grid">
+   <article><span>01</span><h3>İhtiyacını belirle</h3><p>Ürünü hangi amaçla kullanacağını düşün. Günlük kullanım, iş, eğitim veya oyun ihtiyaçları farklı özellikler gerektirir.</p></article>
+   <article><span>02</span><h3>Özellikleri karşılaştır</h3><p>Depolama, bellek, ekran, pil ömrü ve bağlantı seçenekleri gibi özellikleri birlikte değerlendir.</p></article>
+   <article><span>03</span><h3>Bütçeni planla</h3><p>Yalnızca ürün fiyatına değil, garanti, aksesuar ve uzun vadeli kullanım ihtiyaçlarına da bak.</p></article>
+  </div>
+ </section>
+
+ <section class="sec" id="sss">
+  <div class="top"><div><span class="eyebrow">YARDIM MERKEZİ</span><h2>Sıkça sorulan sorular</h2><p>Demo mağazayı kullanırken merak edebileceklerin.</p></div></div>
+  <div class="faq">
+   <details><summary>Ürünleri nasıl arayabilirim?</summary><p>Üstteki arama alanına ürün adı, marka veya ürün açıklamasından bir kelime yazabilirsin. Kategori ve marka filtrelerini birlikte kullanabilirsin.</p></details>
+   <details><summary>Favorilerim ve sepetim kaydediliyor mu?</summary><p>Bu demo sürümde favori ve sepet bilgileri aynı tarayıcıdaki yerel depolamada tutulur. Tarayıcı verilerini temizlersen kayıtlar silinebilir.</p></details>
+   <details><summary>Ödeme yapabilir miyim?</summary><p>Hayır. Bu proje gerçek ödeme altyapısına bağlı değildir. Sipariş adımı yalnızca arayüz demosudur; gerçek kart bilgisi girmemelisin.</p></details>
+   <details><summary>Fiyatlar güncel mi?</summary><p>Hayır. Ürünler ve fiyatlar örnek amaçlıdır. Gerçek stok, kampanya veya satış fiyatı anlamına gelmez.</p></details>
+  </div>
+ </section>
+ <section class="sec" id="iletisim">
+  <h2 style="margin-bottom:18px">İletişim</h2>
+  <div class="ct">
+   <div>
+    <ul><li>Marmara Park AVM, Mevlana Sk. No:31, 34524 Esenyurt/İstanbul</li><li>(0212) 997 34 58</li><li>mediauniverse@gmail.com</li></ul>
+    <form id="cf"><label for="cn">Adınız</label><input id="cn" required><label for="ce">E-posta</label><input id="ce" type="email" required><label for="cm">Mesajınız</label><textarea id="cm" rows="3" required></textarea>
+     <button class="btn" type="submit">Mesajı gönder</button><p class="note" id="cs" role="status"></p></form>
+   </div>
+   <div><iframe title="Mağaza konumu" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3010.8070135880475!2d28.667820475249247!3d41.007597019468086!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x14b55f7ef72a5d87%3A0x327e84ad830d0b21!2sMediaMarkt%20Beylikd%C3%BCz%C3%BC!5e0!3m2!1str!2str!4v1710313468125!5m2!1str!2str"></iframe></div>
+  </div>
+ </section>
+</main>
+
+<footer><div class="w">
+ <div><b>Media Universe</b><br>© 2026 Media Universe · Eğitim amaçlı demo proje</div>
+ <div>Telefon · Bilgisayar · Ses · Akıllı saat · Oyun</div>
+ <div><a href="https://www.instagram.com" target="_blank" rel="noopener">Instagram</a><a href="https://www.x.com" target="_blank" rel="noopener">X</a><a href="https://www.youtube.com" target="_blank" rel="noopener">YouTube</a><a href="https://www.facebook.com" target="_blank" rel="noopener">Facebook</a></div>
+</div></footer>
+
+<div class="sh" id="sh"></div>
+<aside id="cart" aria-label="Sepet" aria-hidden="true">
+ <header><h2>Sepetiniz</h2><button class="ib" id="cx" aria-label="Kapat">✕</button></header>
+ <div id="items"></div>
+ <div class="tot"><div><span>Toplam</span><span id="tt">0 TL</span></div><button class="btn" id="go">Ödemeye geç</button></div>
+</aside>
+
+<dialog id="pay"><form id="pf"><h2>Ödeme</h2>
+ <label for="pn">Kart üzerindeki ad</label><input id="pn" autocomplete="cc-name" required>
+ <label for="pc">Kart numarası</label><input id="pc" inputmode="numeric" autocomplete="cc-number" placeholder="0000 0000 0000 0000" pattern="[0-9 ]{19}" maxlength="19" required>
+ <div class="r"><div><label for="pe">Son kullanma</label><input id="pe" placeholder="AA/YY" pattern="(0[1-9]|1[0-2])/[0-9]{2}" maxlength="5" required></div><div><label for="pv">CVV</label><input id="pv" inputmode="numeric" pattern="[0-9]{3}" maxlength="3" required></div></div>
+ <p class="note">Bu bir demo sayfadır, kart bilgileri hiçbir yere gönderilmez.</p>
+ <div style="display:flex;gap:8px"><button class="btn alt" type="button" data-close>Vazgeç</button><button class="btn" style="flex:1" id="pb">Öde</button></div></form></dialog>
+
+<dialog id="login"><form id="lf"><h2>Giriş yap</h2>
+ <label for="le">E-posta</label><input id="le" type="email" autocomplete="email" required>
+ <label for="lp">Şifre</label><input id="lp" type="password" autocomplete="current-password" required>
+ <p class="note">Demo giriş: bilgileriniz yalnızca bu tarayıcıda kalır.</p>
+ <div style="display:flex;gap:8px"><button class="btn alt" type="button" data-close>Vazgeç</button><button class="btn" style="flex:1">Giriş yap</button></div></form></dialog>
+
+<dialog id="detailDialog" class="detail-dialog">
+ <button class="dialog-x" type="button" data-detail-close aria-label="Kapat">✕</button>
+ <div id="detailContent"></div>
+</dialog>
+
+<div class="compare-dock" id="compareDock" aria-live="polite">
+ <div><b>Karşılaştırma listesi</b><span id="compareText">Ürün seçilmedi</span></div>
+ <button class="btn alt" id="compareOpen" type="button">Karşılaştır</button>
+ <button class="icon-close" id="compareClear" type="button" aria-label="Karşılaştırmayı temizle">✕</button>
+</div>
+<dialog id="compareDialog" class="compare-dialog">
+ <button class="dialog-x" type="button" data-compare-close aria-label="Kapat">✕</button>
+ <h2>Ürün karşılaştırma</h2><div id="compareContent"></div>
+</dialog>
+<div class="toast" id="ts" role="status"></div>
+
+<script>
+// Ürün şeması: [görsel, ad, açıklama, fiyat, kategori, marka]
+const P = [
+["urun1","iPhone 13","128 GB Starlight akıllı telefon, 12 MP kamera",37999,"tel","Apple"],
+["urun8","iPhone 15 Pro","128 GB Blue Titanyum",67999,"tel","Apple"],
+["appleUrun5","iPhone 15 Plus","128 GB akıllı telefon, yeşil",32999,"tel","Apple"],
+["samsungUrun6","Galaxy S24 Ultra","12/512 GB akıllı telefon, Titanyum Siyah",73999,"tel","Samsung"],
+["urun4","Galaxy S24","8/256 GB akıllı telefon, siyah",42499,"tel","Samsung"],
+["samsungUrun","Galaxy S23","256 GB akıllı telefon, Phantom Black",31999,"tel","Samsung"],
+["samsungUrun8","Galaxy Z Flip 5","512 GB akıllı telefon, Mint",39999,"tel","Samsung"],
+["xiaomi2","Redmi Note 13 Pro","12/512 GB akıllı telefon, Forest Green",18999,"tel","Xiaomi"],
+["appleUrun3","MacBook Air M2","M2 çip, 8 GB, 256 GB, 15 inç",52299,"bil","Apple"],
+["samsungUrun4","Galaxy Book3 Ultra","3K AMOLED, i7-13700H, RTX 4050, 1 TB",116999,"bil","Samsung"],
+["urun6","HP Victus","Oyuncu dizüstü: i7-13620H, 16 GB, 512 GB SSD, RTX 3050",32999,"bil","HP"],
+["appleUrun","iPad (6. nesil)","Wi-Fi + Cellular 64 GB tablet, mor",27999,"bil","Apple"],
+["samsungUrun2","Galaxy Tab S9 FE+","Wi-Fi 128 GB tablet, silver",14399,"bil","Samsung"],
+["urun2","Honor Pad 9","Snapdragon, 8/256 GB, Android tablet",13499,"bil","Honor"],
+["samsungUrun7","Odyssey G3","24 inç, 1 ms, 165 Hz FreeSync oyuncu monitörü",5199,"bil","Samsung"],
+["appleUrun2","AirPods Pro (2. nesil)","MagSafe şarj kutusu (USB-C), beyaz",9249,"ses","Apple"],
+["appleUrun4","AirPods Max","Kablosuz kulak üstü kulaklık, uzay grisi",24599,"ses","Apple"],
+["samsungUrun3","Galaxy Buds","Kablosuz kulak içi kulaklık, beyaz",1989,"ses","Samsung"],
+["urun3","JBL Tune 510BT","Bluetooth kulak üstü kulaklık, siyah",1499,"ses","JBL"],
+["xiaomi1","Redmi Buds 4 Active","Bluetooth kulak içi kulaklık, siyah",549,"ses","Xiaomi"],
+["urun7","Apple Watch SE","40 mm Yıldız Işığı alüminyum kasa, spor kordon",11299,"saat","Apple"],
+["samsungUrun5","Galaxy Watch 5 Pro","45 mm akıllı saat, gri titanyum",10999,"saat","Samsung"],
+["urun5","PlayStation 5","EA FC24 hediyeli oyun konsolu",23999,"oyun","Sony PlayStation"],
+["xbox","Xbox Series X","1 TB oyun konsolu, siyah",31799,"oyun","Microsoft"],
+["rampage","Rampage KM-GX7","Klavye, mouse ve kulaklıktan oluşan RGB oyuncu seti",1621,"oyun","Rampage"],
+["urun6","Lenovo LOQ 15","15,6 inç FHD oyuncu dizüstü, 16 GB RAM, 512 GB SSD",38999,"bil","Lenovo"],
+["samsungUrun7","Samsung ViewFinity S6","27 inç QHD IPS monitör, 100 Hz",8999,"bil","Samsung"],
+["appleUrun3","MacBook Air M3","13 inç Liquid Retina, 8 GB RAM, 256 GB SSD",58999,"bil","Apple"],
+["xiaomi2","Xiaomi Redmi Note 13","256 GB depolama, AMOLED ekran",13999,"tel","Xiaomi"],
+["samsungUrun8","Samsung Galaxy A55","256 GB depolama, Super AMOLED ekran",21999,"tel","Samsung"],
+["appleUrun5","iPhone 15","128 GB depolama, çift kamera sistemi",44999,"tel","Apple"],
+["urun3","JBL Flip 6","Taşınabilir Bluetooth hoparlör, suya dayanıklı tasarım",4999,"ses","JBL"],
+["urun3","JBL Live 660NC","Kablosuz kulak üstü, aktif gürültü engelleme",3999,"ses","JBL"],
+["samsungUrun5","Galaxy Watch 6","44 mm akıllı saat, sağlık ve aktivite takibi",7999,"saat","Samsung"],
+["ps","PlayStation 5 Slim","1 TB SSD, disk sürücülü oyun konsolu",26999,"oyun","Sony PlayStation"],
+["xbox","Xbox Series S","512 GB dijital oyun konsolu",15999,"oyun","Microsoft"],
+["rampage","Rampage RGB Oyuncu Koltuğu","Ayarlanabilir sırt ve kol desteği",7499,"oyun","Rampage"]
+];
+const T={all:"Tümü",tel:"Telefon",bil:"Bilgisayar ve tablet",ses:"Ses",saat:"Akıllı saat",oyun:"Oyun"};
+const $=s=>document.querySelector(s), tl=n=>n.toLocaleString("tr-TR")+" TL";
+let state={type:"all",query:"",sort:"rec",brand:"all",favoritesOnly:false};
+let cartData={}, favorites=[], compare=[];
+try{cartData=JSON.parse(localStorage.mu_cart||"{}")}catch(e){}
+try{favorites=JSON.parse(localStorage.mu_favs||"[]")}catch(e){}
+const saveCart=()=>{try{localStorage.mu_cart=JSON.stringify(cartData)}catch(e){}};
+const saveFav=()=>{try{localStorage.mu_favs=JSON.stringify(favorites)}catch(e){}};
+function toast(message){const el=$("#ts");el.textContent=message;el.classList.add("on");clearTimeout(toast.timer);toast.timer=setTimeout(()=>el.classList.remove("on"),2300)}
+function renderChips(){
+ $("#chips").innerHTML=Object.entries(T).map(([key,label])=>`<button class="chip" data-type="${key}" aria-pressed="${state.type===key}">${label}</button>`).join("");
+}
+function renderBrands(){
+ const brands=[...new Set(P.map(p=>p[5]))].sort((a,b)=>a.localeCompare(b,"tr"));
+ $("#brandFilter").innerHTML='<option value="all">Tüm markalar</option>'+brands.map(b=>`<option value="${b}">${b}</option>`).join("");
+ $("#brandFilter").value=state.brand;
+}
+function renderProducts(){
+ const q=state.query.toLocaleLowerCase("tr-TR");
+ let results=P.map((p,i)=>({p,i})).filter(({p,i})=>
+  (state.type==="all"||p[4]===state.type) &&
+  (state.brand==="all"||p[5]===state.brand) &&
+  (!state.favoritesOnly||favorites.includes(i)) &&
+  (p.join(" ").toLocaleLowerCase("tr-TR").includes(q))
+ );
+ if(state.sort==="asc")results.sort((a,b)=>a.p[3]-b.p[3]);
+ if(state.sort==="desc")results.sort((a,b)=>b.p[3]-a.p[3]);
+ if(state.sort==="az")results.sort((a,b)=>a.p[1].localeCompare(b.p[1],"tr"));
+ $("#rc").textContent=`${results.length} ürün listeleniyor`;
+ $("#grid").innerHTML=results.length?results.map(({p,i})=>`
+ <article class="p">
+  <div class="im" data-detail="${i}" role="button" tabindex="0" aria-label="${p[1]} detaylarını aç"><img src="img/${p[0]}.webp" alt="${p[5]} ${p[1]}" loading="lazy"></div>
+  <div class="b"><small>${p[5]} · ${T[p[4]]}</small><h3>${p[1]}</h3><p>${p[2]}</p>
+   <button class="details-link" data-detail="${i}">Ürün detaylarını incele →</button>
+   <div class="f"><span class="pr">${tl(p[3])}</span><div class="p-actions">
+    <button class="mini" data-fav="${i}" aria-pressed="${favorites.includes(i)}" aria-label="Favorilere ekle">${favorites.includes(i)?"♥":"♡"}</button>
+    <button class="mini" data-compare="${i}" aria-pressed="${compare.includes(i)}" aria-label="Karşılaştırmaya ekle">${compare.includes(i)?"✓":"⇄"}</button>
+    <button class="add" data-add="${i}">Sepete ekle</button>
+   </div></div>
+  </div>
+ </article>`).join(""):`<div class="empty">Aramana uygun ürün bulamadık.<br><button class="btn" data-reset>Filtreleri temizle</button></div>`;
+ $("#favCount").textContent=favorites.length;$("#hcFav").textContent=favorites.length;
+ $("#favOnly").setAttribute("aria-pressed",state.favoritesOnly);
+}
+function renderCart(){
+ const entries=Object.entries(cartData).filter(([,count])=>count>0);let total=0,count=0;
+ $("#items").innerHTML=entries.length?entries.map(([key,qty])=>{const p=P[Number(key)];total+=p[3]*qty;count+=qty;return `<div class="ci"><img src="img/${p[0]}.webp" alt=""><div><h4>${p[1]}</h4><div class="q"><button data-minus="${key}" aria-label="Azalt">−</button><span>${qty}</span><button data-plus="${key}" aria-label="Arttır">+</button></div></div><b>${tl(p[3]*qty)}</b></div>`}).join(""):`<p style="padding:32px 0;text-align:center;color:var(--mut)">Sepetin boş. Beğendiğin ürünleri ekleyebilirsin.</p>`;
+ $("#tt").textContent=tl(total);$("#cc").textContent=count;$("#go").disabled=!count;
+}
+function toggleCart(open){$("#cart").classList.toggle("on",open);$("#sh").classList.toggle("on",open);$("#cart").setAttribute("aria-hidden",String(!open));if(open)$("#cx").focus()}
+function renderCompare(){
+ $("#compareText").textContent=compare.length?`${compare.length}/3 ürün seçildi`:"Ürün seçilmedi";
+ $("#compareDock").classList.toggle("on",compare.length>0);
+ $("#compareOpen").disabled=compare.length<2;
+}
+function openDetails(index){
+ const p=P[index];$("#detailContent").innerHTML=`<div class="detail-layout"><div class="detail-image"><img src="img/${p[0]}.webp" alt="${p[1]}"></div><div class="detail-info"><small>${p[5]} · ${T[p[4]]}</small><h2>${p[1]}</h2><p>${p[2]}</p><div class="detail-price">${tl(p[3])}</div><p>Bu ürün demo katalogda listelenmektedir. Fiyat ve teknik bilgiler örnek amaçlıdır.</p><div class="spec-list"><div><b>Kategori</b><br>${T[p[4]]}</div><div><b>Marka</b><br>${p[5]}</div><div><b>Ürün kodu</b><br>MU-${String(index+1001)}</div><div><b>Durum</b><br>Demo ürün</div></div><button class="btn" data-add="${index}">Sepete ekle</button></div></div>`;
+ $("#detailDialog").showModal();
+}
+function openCompare(){
+ const chosen=compare.map(i=>({i,p:P[i]}));
+ const fields=[["Ürün","name"],["Marka","brand"],["Kategori","category"],["Açıklama","description"],["Fiyat","price"]];
+ $("#compareContent").innerHTML=`<table class="compare-table"><thead><tr><th>Özellik</th>${chosen.map(x=>`<th>${x.p[1]}</th>`).join("")}</tr></thead><tbody>
+ <tr><th>Marka</th>${chosen.map(x=>`<td>${x.p[5]}</td>`).join("")}</tr>
+ <tr><th>Kategori</th>${chosen.map(x=>`<td>${T[x.p[4]]}</td>`).join("")}</tr>
+ <tr><th>Açıklama</th>${chosen.map(x=>`<td>${x.p[2]}</td>`).join("")}</tr>
+ <tr><th>Fiyat</th>${chosen.map(x=>`<td><b>${tl(x.p[3])}</b></td>`).join("")}</tr>
+ </tbody></table>`;
+ $("#compareDialog").showModal();
+}
+function render(){renderChips();renderBrands();renderProducts();renderCart();renderCompare()}
+document.addEventListener("click",e=>{
+ const b=e.target.closest("button,[data-detail]");if(!b)return;const d=b.dataset;
+ if(d.add!==undefined){const i=Number(d.add);cartData[i]=(cartData[i]||0)+1;saveCart();renderCart();toast(P[i][1]+" sepete eklendi");}
+ else if(d.plus!==undefined){cartData[d.plus]=(cartData[d.plus]||0)+1;saveCart();renderCart();}
+ else if(d.minus!==undefined){cartData[d.minus]--;if(cartData[d.minus]<=0)delete cartData[d.minus];saveCart();renderCart();}
+ else if(d.fav!==undefined){const i=Number(d.fav);favorites=favorites.includes(i)?favorites.filter(x=>x!==i):[...favorites,i];saveFav();renderProducts();toast(favorites.includes(i)?"Favorilerine eklendi":"Favorilerinden çıkarıldı");}
+ else if(d.compare!==undefined){const i=Number(d.compare);if(compare.includes(i))compare=compare.filter(x=>x!==i);else if(compare.length<3)compare.push(i);else{toast("En fazla 3 ürün karşılaştırabilirsin");return;}renderProducts();renderCompare();}
+ else if(d.detail!==undefined)openDetails(Number(d.detail));
+ else if(d.detailClose!==undefined)$("#detailDialog").close();
+ else if(d.compareClose!==undefined)$("#compareDialog").close();
+ else if(d.type!==undefined){state.type=d.type;render();}
+ else if(d.reset!==undefined){state={type:"all",query:"",sort:"rec",brand:"all",favoritesOnly:false};$("#q").value="";$("#so").value="rec";render();}
+});
+$("#q").addEventListener("input",e=>{state.query=e.target.value;renderProducts()});
+$("#so").addEventListener("change",e=>{state.sort=e.target.value;renderProducts()});
+$("#brandFilter").addEventListener("change",e=>{state.brand=e.target.value;renderProducts()});
+$("#favOnly").onclick=()=>{state.favoritesOnly=!state.favoritesOnly;renderProducts()};
+$("#favJump").onclick=()=>{state.favoritesOnly=true;$("#urunler").scrollIntoView({behavior:"smooth"});renderProducts()};
+$("#cb").onclick=()=>toggleCart(true);$("#cx").onclick=$("#sh").onclick=()=>toggleCart(false);
+document.addEventListener("keydown",e=>{if(e.key==="Escape")toggleCart(false);if((e.key==="Enter"||e.key===" ")&&e.target.matches("[data-detail]"))openDetails(Number(e.target.dataset.detail))});
+$("#go").onclick=()=>{toggleCart(false);toast("Bu proje demo mağazadır; gerçek ödeme alınmaz.")};
+$("#th").onclick=()=>{const theme=document.documentElement.dataset.theme==="dark"?"light":"dark";document.documentElement.dataset.theme=theme;try{localStorage.mu_theme=theme}catch(e){}};
+function setUser(name){$("#lt").textContent=name?"Merhaba, "+name:"Giriş yap"}
+try{setUser(localStorage.mu_user||"")}catch(e){}
+$("#lg").onclick=()=>{try{if(localStorage.mu_user){localStorage.removeItem("mu_user");setUser("");toast("Çıkış yapıldı");return}}catch(e){}$("#login").showModal()};
+$("#lf").onsubmit=e=>{e.preventDefault();const name=$("#le").value.split("@")[0];try{localStorage.mu_user=name}catch(x){}setUser(name);$("#login").close();e.target.reset();toast("Demo oturum açıldı")};
+$("#cf").onsubmit=e=>{e.preventDefault();$("#cs").textContent="Demo form gönderildi. Gerçek gönderim için sunucu bağlantısı gerekir.";e.target.reset()};
+$("#compareOpen").onclick=openCompare;$("#compareClear").onclick=()=>{compare=[];renderCompare();renderProducts()};
+$("#compareDialog").addEventListener("click",e=>{if(e.target===e.currentTarget)e.currentTarget.close()});
+
+// Kampanya görsel kaydırıcısı
+const heroSlides=[...document.querySelectorAll("#hero img")];let slideIndex=0,slideTimer;
+$("#dots").innerHTML=heroSlides.map((_,i)=>`<button aria-label="Kampanya ${i+1}" data-slide="${i}"></button>`).join("");
+function showSlide(i){slideIndex=i;heroSlides.forEach((img,k)=>img.classList.toggle("on",k===i));document.querySelectorAll("#dots button").forEach((dot,k)=>dot.setAttribute("aria-current",String(k===i)))}
+function startSlides(){clearInterval(slideTimer);if(!matchMedia("(prefers-reduced-motion: reduce)").matches)slideTimer=setInterval(()=>showSlide((slideIndex+1)%heroSlides.length),5200)}
+$("#dots").onclick=e=>{if(e.target.dataset.slide!==undefined){showSlide(Number(e.target.dataset.slide));startSlides()}};
+$("#hero").onmouseenter=()=>clearInterval(slideTimer);$("#hero").onmouseleave=startSlides;
+document.querySelectorAll("[data-detail-close]").forEach(b=>b.onclick=()=>$("#detailDialog").close());
+document.querySelectorAll("[data-compare-close]").forEach(b=>b.onclick=()=>$("#compareDialog").close());
+showSlide(0);startSlides();render();
+</script>
+</body>
+</html>
